@@ -158,6 +158,12 @@ async def get_admin_user(current_user: dict = Depends(get_current_user)) -> dict
     return current_user
 
 
+# Root Route
+@api_router.get("/")
+async def root():
+    return {"message": "FlowState API", "status": "running"}
+
+
 # Auth Routes
 @api_router.post("/auth/register", response_model=Token)
 async def register(user_data: UserCreate):
