@@ -1,0 +1,144 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "FlowState",
+      "tone": "Motivating, Expressive, Fluid, Gen-Z Pro",
+      "core_values": [
+        "Visuals over Text",
+        "Fluidity over Rigidity",
+        "Personalization is Power",
+        "Satisfying Micro-interactions"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "display": "text-5xl md:text-7xl font-bold tracking-tighter",
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "body_lg": "text-lg font-medium leading-relaxed",
+        "body_base": "text-base leading-relaxed text-muted-foreground",
+        "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;700;900&display=swap"
+      ]
+    },
+    "colors": {
+      "themes": {
+        "neon_dark": {
+          "background": "#09090b",
+          "foreground": "#fafafa",
+          "card": "rgba(9, 9, 11, 0.6)",
+          "card_border": "rgba(255, 255, 255, 0.1)",
+          "primary": "#8b5cf6",
+          "secondary": "#06b6d4",
+          "accent": "#f472b6"
+        },
+        "pastel_light": {
+          "background": "#fdfbf7",
+          "foreground": "#1c1917",
+          "card": "rgba(255, 255, 255, 0.6)",
+          "card_border": "rgba(0, 0, 0, 0.05)",
+          "primary": "#fb7185",
+          "secondary": "#2dd4bf",
+          "accent": "#a78bfa"
+        }
+      },
+      "usage": {
+        "glass_surface": "bg-background/60 backdrop-blur-xl border border-white/10 shadow-2xl",
+        "glass_card_hover": "hover:bg-white/5 hover:border-white/20 transition-all duration-300",
+        "neon_glow": "shadow-[0_0_20px_rgba(139,92,246,0.3)]",
+        "gradient_text": "bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+      }
+    },
+    "layout": {
+      "grid_system": "Bento Grid (Mode B)",
+      "container_padding": "p-4 md:p-8 lg:p-12",
+      "spacing": "space-y-6 or gap-6",
+      "radius": "rounded-2xl or rounded-3xl"
+    },
+    "components": {
+      "buttons": {
+        "primary": "rounded-full bg-primary text-primary-foreground hover:opacity-90 hover:scale-105 transition-transform font-bold px-8 shadow-lg",
+        "glass": "rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-foreground transition-all"
+      },
+      "cards": {
+        "default": "rounded-3xl bg-card/50 backdrop-blur-xl border border-border shadow-sm hover:shadow-md transition-all",
+        "interactive": "cursor-pointer active:scale-95 transition-transform"
+      },
+      "inputs": {
+        "glass": "bg-white/5 border-white/10 focus:border-primary/50 focus:ring-primary/20 rounded-xl h-12 backdrop-blur-sm placeholder:text-muted-foreground/50"
+      }
+    },
+    "motion": {
+      "libraries": ["framer-motion"],
+      "principles": {
+        "hover": "scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 10 }",
+        "tap": "scale: 0.95",
+        "list_item": "initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }",
+        "page_transition": "initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }"
+      }
+    },
+    "assets": {
+      "backgrounds": [
+        {
+          "name": "Neon Nebula",
+          "url": "https://images.unsplash.com/photo-1665873311250-428b5c4d0170?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "dark_theme_default"
+        },
+        {
+          "name": "Warm Swirl",
+          "url": "https://images.unsplash.com/photo-1761063198867-597f6c6cd1b5?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "dark_theme_variant"
+        },
+        {
+          "name": "Calm Nature",
+          "url": "https://images.unsplash.com/photo-1766832858199-5a7e255c1195?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "light_theme_default"
+        },
+        {
+          "name": "Dew Drops",
+          "url": "https://images.unsplash.com/photo-1754054663427-f99a4245b30f?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "light_theme_variant"
+        }
+      ],
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1660802157732-26e5d46ecc37?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "user_placeholder_1"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1729824186570-4d4aede00043?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "category": "user_placeholder_2"
+        }
+      ]
+    },
+    "universal_guidelines": [
+      "DO NOT use default Shadcn Card styles. Override with 'glass_surface' utility.",
+      "Always add a 'z-index' layer to backgrounds so content floats above.",
+      "Use 'sonner' for all notifications.",
+      "Inputs must be 'h-12' or 'h-14' for better touch targets.",
+      "Charts must use 'Recharts' with custom 'Tooltip' components that match the glass theme.",
+      "Dark mode is the default. Ensure all text has sufficient contrast against dark glass."
+    ],
+    "instructions_to_main_agent": {
+      "setup": [
+        "Install framer-motion: npm install framer-motion",
+        "Add Outfit and Manrope fonts to index.css via @import or <link>",
+        "Configure tailwind.config.js to extend colors with the neon/pastel themes."
+      ],
+      "implementation_order": [
+        "Setup LayoutWrapper with dynamic background image support.",
+        "Build Dashboard with Bento Grid.",
+        "Implement Task List with swipe/check animations.",
+        "Create Theme/Settings page with real-time preview."
+      ]
+    }
+  }
+}
